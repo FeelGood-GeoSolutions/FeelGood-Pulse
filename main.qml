@@ -42,6 +42,9 @@ Item {
             "screenLocker": "screenLocker"
         })
     property int embeddedSearches: 0
+    // forms already searched for save buttons, and the buttons found
+    property var scannedForms: []
+    property var saveButtons: []
 
     readonly property var catalog: catalogItem
     readonly property var positionActions: ["fixAcquired", "fixLost", "rtkFixed", "rtkLost", "accuracyReached"]
@@ -434,20 +437,56 @@ Item {
     onIdentifyFormChanged: lastIdentifyState = identifyForm ? identifyForm.state : "Hidden"
 
     // ── locating QField items ─────────────────────────────────────────────────
-    function findItem(root, predicate, depth) {
+    function findItem(root, predicate, depth, all) {
         if (!root || depth > 12)
             return null;
-        if (predicate(root))
-            return root;
+        if (predicate(root)) {
+            if (!all)
+                return root;
+            // an item can be reached both as a child and as a contentItem
+            if (all.indexOf(root) === -1)
+                all.push(root);
+        }
         var kids = root.children || [];
         for (var i = 0; i < kids.length; i++) {
-            var hit = findItem(kids[i], predicate, depth + 1);
+            var hit = findItem(kids[i], predicate, depth + 1, all);
             if (hit)
                 return hit;
         }
         if (root.contentItem && root.contentItem !== root)
-            return findItem(root.contentItem, predicate, depth + 1);
+            return findItem(root.contentItem, predicate, depth + 1, all);
         return null;
+    }
+
+    // The forms emit nothing when saving is refused because of field rules, they
+    // only show a (translated) toast. Their save buttons are watched instead.
+    function isSaveButton(item) {
+        return (item.isVisible !== undefined && item.iconSource !== undefined) || (item.isLastPage !== undefined && item.isCurrentPageConstraintHardValid !== undefined);
+    }
+
+    function scanSaveButtons() {
+        var forms = [overlayFeatureForm, embeddedFeatureForm];
+        for (var i = 0; i < forms.length; i++) {
+            if (!forms[i] || scannedForms.indexOf(forms[i]) !== -1)
+                continue;
+            scannedForms.push(forms[i]);
+            var found = [];
+            findItem(forms[i], isSaveButton, 0, found);
+            var entries = saveButtons.slice();
+            for (var j = 0; j < found.length; j++)
+                entries.push({ "button": found[j], "form": forms[i] });
+            saveButtons = entries;
+        }
+    }
+
+    // True if tapping this button now is refused because of hard constraints
+    function saveWouldBeBlocked(entry) {
+        var b = entry.button;
+        if (entry.form.state === "ReadOnly")
+            return false;
+        if (b.isLastPage !== undefined)
+            return !b.isCurrentPageConstraintHardValid || (b.isLastPage && !entry.form.model.constraintsHardValid);
+        return !entry.form.model.constraintsHardValid;
     }
 
     // Returns true once everything is found (or can't be found)
@@ -474,6 +513,7 @@ Item {
                 return item.featureCreated !== undefined && typeof item.save === "function" && typeof item.confirm === "function";
             }, 0);
         }
+        scanSaveButtons();
 
         return complete && !!digitizingToolbar && !!overlayFeatureForm && (!!embeddedFeatureForm || embeddedSearches >= 3);
     }
@@ -526,6 +566,27 @@ Item {
             }
             function onCancelled() {
                 plugin.trigger("featureDiscarded");
+            }
+        }
+    }
+
+    // Tapping save while a field breaks its rules. The state is read on press,
+    // because a successful save changes the form before the click is reported.
+    Instantiator {
+        model: plugin.saveButtons
+
+        delegate: Connections {
+            property bool blocked: false
+
+            target: modelData.button
+
+            function onPressed() {
+                blocked = plugin.saveWouldBeBlocked(modelData);
+            }
+            function onClicked() {
+                if (blocked)
+                    plugin.trigger("featureSaveBlocked");
+                blocked = false;
             }
         }
     }

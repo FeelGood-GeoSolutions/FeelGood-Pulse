@@ -5,7 +5,7 @@ Give QField a voice and a touch: **Pulse** plays a sound and vibrates your devic
 
 ## Features
 
-- Assign a **sound** and a **vibration pattern** to 25 actions in 6 groups, each switchable on or off (everything is **off** until you switch it on)
+- Assign a **sound** and a **vibration pattern** to 26 actions in 6 groups, each switchable on or off (everything is **off** until you switch it on)
 - Use bundled sounds or **your own `.wav` / `.mp3` files** via a built-in file browser
 - 8 vibration patterns, adjustable strength, per-action and master volume
 - Long-press the toolbar button to **mute or unmute** all feedback
@@ -32,7 +32,7 @@ Give QField a voice and a touch: **Pulse** plays a sound and vibrates your devic
 | Group | Actions |
 |---|---|
 | Digitizing | vertex added, vertex removed, geometry confirmed, digitizing cancelled |
-| Features | feature saved, form discarded, feature identified |
+| Features | feature saved, form discarded, save blocked by invalid fields, feature identified |
 | Positioning | GPS receiver connected / disconnected, GPS position found / lost, centimeter precision (RTK fixed) reached / lost, accuracy target reached, correction data (NTRIP) connected / lost |
 | Tracking | tracking started / stopped |
 | QFieldCloud | synchronization finished / failed |
