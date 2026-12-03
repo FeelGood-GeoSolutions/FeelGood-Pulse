@@ -6,9 +6,8 @@ Give QField a voice and a touch: **Pulse** plays a sound and vibrates your devic
 ## Features
 
 - Assign a **sound** and a **vibration pattern** to 25 actions in 6 groups, each switchable on or off (everything is **off** until you switch it on)
-- Two bundled sounds (Success, Attention) or **your own `.wav` / `.mp3` files** via a built-in file browser (Android and desktop)
+- Use bundled sounds or **your own `.wav` / `.mp3` files** via a built-in file browser
 - 8 vibration patterns, adjustable strength, per-action and master volume
-- Plain-language descriptions for every action, including GPS terms like RTK and NTRIP
 - Long-press the toolbar button to **mute or unmute** all feedback
 
 
@@ -41,7 +40,7 @@ Give QField a voice and a touch: **Pulse** plays a sound and vibrates your devic
 
 ### Using your own sounds
 
-Choose **My own file…** in the sound list of an action and browse to a `.wav` or `.mp3` file. WAV files play with the lowest delay and are best for frequent actions. On Android, the plugin requests storage access so you can browse outside the QField folder.
+Choose **My own file…** in the sound list of an action and browse to a `.wav` or `.mp3` file. WAV files play with the lowest delay and are best for frequent actions.
 
 
 ## Custom Plugin Development
