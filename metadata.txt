@@ -1,6 +1,6 @@
 [general]
 name=FeelGood Pulse
-description=Assign sounds (built-in or your own WAV files) and vibration patterns to QField actions such as adding a vertex, saving a feature or losing the GNSS fix.
+description=Assign sounds (built-in or your own WAV/MP3 files) and vibration patterns to QField actions such as adding a vertex, saving a feature or losing the GNSS fix.
 author=FeelGood GeoSolutions
 icon=icon.svg
 version=0.1
