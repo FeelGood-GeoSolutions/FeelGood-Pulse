@@ -1,3 +1,5 @@
+pragma Translator: FeelGoodPulse
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -19,7 +21,7 @@ FeedbackPopup {
 
     readonly property var catalog: feedback ? feedback.catalog : null
     readonly property var patterns: catalog ? catalog.patterns : []
-    readonly property var soundChoices: catalog ? catalog.sounds.concat([{ id: "custom", name: qsTr("My own file…") }]) : []
+    readonly property var soundChoices: catalog ? catalog.sounds.concat([{ id: "custom", name: qsTranslate("FeelGoodPulse", "My own file…") }]) : []
 
     title: action ? action.title : ""
     modal: true
@@ -71,7 +73,7 @@ FeedbackPopup {
             // ── sound ────────────────────────────────────────────────────
             SwitchRow {
                 id: soundSwitch
-                text: qsTr("Play sound")
+                text: qsTranslate("FeelGoodPulse", "Play sound")
                 checked: editor.cur.soundEnabled === true
                 onToggled: function (checked) {
                     editor.set("soundEnabled", checked);
@@ -104,14 +106,14 @@ FeedbackPopup {
 
                     Label {
                         Layout.fillWidth: true
-                        text: editor.cur.customPath ? paths.fileName(editor.cur.customPath) : qsTr("No file selected")
+                        text: editor.cur.customPath ? paths.fileName(editor.cur.customPath) : qsTranslate("FeelGoodPulse", "No file selected")
                         font: Theme.defaultFont
                         color: editor.cur.customPath ? Theme.mainTextColor : Theme.secondaryTextColor
                         elide: Text.ElideMiddle
                     }
 
                     QfButton {
-                        text: qsTr("Browse…")
+                        text: qsTranslate("FeelGoodPulse", "Browse…")
                         onClicked: editor.browseRequested(editor.actionId)
                     }
                 }
@@ -129,7 +131,7 @@ FeedbackPopup {
 
                 SliderRow {
                     id: volumeRow
-                    text: qsTr("Volume")
+                    text: qsTranslate("FeelGoodPulse", "Volume")
                     from: 0
                     to: 100
                     stepSize: 5
@@ -141,7 +143,7 @@ FeedbackPopup {
 
                 QfButton {
                     Layout.fillWidth: true
-                    text: qsTr("Test sound")
+                    text: qsTranslate("FeelGoodPulse", "Test sound")
                     bgcolor: "transparent"
                     color: Theme.mainColor
                     onClicked: editor.feedback.playSound(editor.actionId)
@@ -152,7 +154,7 @@ FeedbackPopup {
             SwitchRow {
                 id: hapticSwitch
                 Layout.topMargin: 6
-                text: qsTr("Vibrate")
+                text: qsTranslate("FeelGoodPulse", "Vibrate")
                 checked: editor.cur.hapticEnabled === true
                 onToggled: function (checked) {
                     editor.set("hapticEnabled", checked);
@@ -178,7 +180,7 @@ FeedbackPopup {
 
                 QfButton {
                     Layout.fillWidth: true
-                    text: qsTr("Test vibration")
+                    text: qsTranslate("FeelGoodPulse", "Test vibration")
                     bgcolor: "transparent"
                     color: Theme.mainColor
                     onClicked: editor.feedback.playHaptic(editor.cur.haptic)
@@ -187,7 +189,7 @@ FeedbackPopup {
                 Label {
                     Layout.fillWidth: true
                     visible: !editor.feedback || !editor.feedback.hapticSupported
-                    text: qsTr("This device does not report vibration support.")
+                    text: qsTranslate("FeelGoodPulse", "This device does not report vibration support.")
                     font: Theme.tipFont
                     color: "#e67e22"
                     wrapMode: Text.WordWrap
@@ -197,7 +199,7 @@ FeedbackPopup {
             QfButton {
                 Layout.fillWidth: true
                 Layout.topMargin: 10
-                text: qsTr("Reset to default")
+                text: qsTranslate("FeelGoodPulse", "Reset to default")
                 bgcolor: "transparent"
                 color: Theme.secondaryTextColor
                 onClicked: {

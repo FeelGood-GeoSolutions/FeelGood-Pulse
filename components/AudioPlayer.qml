@@ -1,3 +1,5 @@
+pragma Translator: FeelGoodPulse
+
 import QtQuick
 import QtMultimedia
 
@@ -32,7 +34,7 @@ QtObject {
                     play();
                 } else if (status === SoundEffect.Error && player.pending) {
                     player.pending = false;
-                    player.playbackFailed(qsTr("The file is not a valid WAV file."));
+                    player.playbackFailed(qsTranslate("FeelGoodPulse", "The file is not a valid WAV file."));
                 }
             }
         }
@@ -50,7 +52,7 @@ QtObject {
             onErrorOccurred: function (error, errorString) {
                 if (player.pending) {
                     player.pending = false;
-                    player.playbackFailed(errorString !== "" ? errorString : qsTr("This audio file cannot be played."));
+                    player.playbackFailed(errorString !== "" ? errorString : qsTranslate("FeelGoodPulse", "This audio file cannot be played."));
                 }
             }
         }
@@ -89,7 +91,7 @@ QtObject {
             if (effect.status === SoundEffect.Ready) {
                 effect.play();
             } else if (effect.status === SoundEffect.Error) {
-                playbackFailed(qsTr("The file is not a valid WAV file."));
+                playbackFailed(qsTranslate("FeelGoodPulse", "The file is not a valid WAV file."));
             } else {
                 pending = true;
             }

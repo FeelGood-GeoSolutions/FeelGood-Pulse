@@ -1,3 +1,5 @@
+pragma Translator: FeelGoodPulse
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -20,7 +22,7 @@ FeedbackPopup {
     // Emitted with the absolute path of the chosen file
     signal fileChosen(string path)
 
-    title: qsTr("Choose a sound file")
+    title: qsTranslate("FeelGoodPulse", "Choose a sound file")
     modal: true
 
     Paths {
@@ -104,7 +106,7 @@ FeedbackPopup {
     AudioPlayer {
         id: preview
         onPlaybackFailed: function (message) {
-            picker.statusText = qsTr("This file cannot be played: %1").arg(message);
+            picker.statusText = qsTranslate("FeelGoodPulse", "This file cannot be played: %1").arg(message);
         }
     }
 
@@ -248,7 +250,7 @@ FeedbackPopup {
                     anchors.centerIn: parent
                     width: parent.width - 40
                     visible: folderModel.count === 0
-                    text: qsTr("No WAV or MP3 files or folders here. Use the shortcuts above or type a path below.")
+                    text: qsTranslate("FeelGoodPulse", "No WAV or MP3 files or folders here. Use the shortcuts above or type a path below.")
                     font: Theme.tipFont
                     color: Theme.secondaryTextColor
                     wrapMode: Text.WordWrap
@@ -264,7 +266,7 @@ FeedbackPopup {
             QfTextField {
                 id: pathField
                 Layout.fillWidth: true
-                placeholderText: qsTr("Type a folder or .wav/.mp3 file path")
+                placeholderText: qsTranslate("FeelGoodPulse", "Type a folder or .wav/.mp3 file path")
                 inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhUrlCharactersOnly
                 onAccepted: picker.applyTypedPath()
             }
@@ -294,7 +296,7 @@ FeedbackPopup {
 
             QfButton {
                 Layout.fillWidth: true
-                text: qsTr("Preview")
+                text: qsTranslate("FeelGoodPulse", "Preview")
                 enabled: picker.selectedPath !== ""
                 bgcolor: "transparent"
                 color: Theme.mainColor
@@ -303,7 +305,7 @@ FeedbackPopup {
 
             QfButton {
                 Layout.fillWidth: true
-                text: qsTr("Use this sound")
+                text: qsTranslate("FeelGoodPulse", "Use this sound")
                 enabled: picker.selectedPath !== "" && picker.statusText === ""
                 onClicked: {
                     picker.fileChosen(picker.selectedPath);

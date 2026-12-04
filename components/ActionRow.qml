@@ -1,3 +1,5 @@
+pragma Translator: FeelGoodPulse
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -29,14 +31,14 @@ Rectangle {
 
     function soundLabel() {
         if (!c.soundEnabled)
-            return qsTr("off");
+            return qsTranslate("FeelGoodPulse", "off");
         if (c.sound !== "custom")
             return feedback.catalog.soundById(c.sound).name;
-        return c.customPath !== "" ? paths.fileName(c.customPath) : qsTr("no file");
+        return c.customPath !== "" ? paths.fileName(c.customPath) : qsTranslate("FeelGoodPulse", "no file");
     }
 
     function hapticLabel() {
-        return c.hapticEnabled ? feedback.catalog.patternById(c.haptic).name : qsTr("off");
+        return c.hapticEnabled ? feedback.catalog.patternById(c.haptic).name : qsTranslate("FeelGoodPulse", "off");
     }
 
     MouseArea {
@@ -63,7 +65,7 @@ Rectangle {
             }
             Label {
                 Layout.fillWidth: true
-                text: qsTr("Sound: %1  ·  Vibration: %2").arg(card.soundLabel()).arg(card.hapticLabel())
+                text: qsTranslate("FeelGoodPulse", "Sound: %1  ·  Vibration: %2").arg(card.soundLabel()).arg(card.hapticLabel())
                 font: Theme.tipFont
                 color: Theme.secondaryTextColor
                 elide: Text.ElideRight

@@ -1,3 +1,5 @@
+pragma Translator: FeelGoodPulse
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -16,7 +18,7 @@ FeedbackPopup {
 
     readonly property var catalog: feedback ? feedback.catalog : null
 
-    title: qsTr("FeelGood Pulse")
+    title: qsTranslate("FeelGoodPulse", "FeelGood Pulse")
 
     // Flat list of group headers followed by their actions
     function listRows() {
@@ -39,7 +41,7 @@ FeedbackPopup {
             id: tabBar
             Layout.fillWidth: true
             Layout.preferredHeight: defaultHeight
-            model: [qsTr("Actions"), qsTr("General")]
+            model: [qsTranslate("FeelGoodPulse", "Actions"), qsTranslate("FeelGoodPulse", "General")]
             currentIndex: 0
         }
 
@@ -54,7 +56,7 @@ FeedbackPopup {
 
                 Label {
                     Layout.fillWidth: true
-                    text: qsTr("Tap an action to choose its sound and vibration. Use the icons to switch them on or off quickly.")
+                    text: qsTranslate("FeelGoodPulse", "Tap an action to choose its sound and vibration. Use the icons to switch them on or off quickly.")
                     font: Theme.tipFont
                     color: Theme.secondaryTextColor
                     wrapMode: Text.WordWrap
@@ -117,7 +119,7 @@ FeedbackPopup {
                     spacing: 10
 
                     SwitchRow {
-                        text: qsTr("Sound feedback")
+                        text: qsTranslate("FeelGoodPulse", "Sound feedback")
                         checked: popup.settings.soundMaster
                         onToggled: function (checked) {
                             popup.settings.soundMaster = checked;
@@ -127,7 +129,7 @@ FeedbackPopup {
                     SliderRow {
                         enabled: popup.settings.soundMaster
                         opacity: enabled ? 1 : 0.5
-                        text: qsTr("Volume")
+                        text: qsTranslate("FeelGoodPulse", "Volume")
                         from: 0
                         to: 100
                         stepSize: 5
@@ -140,7 +142,7 @@ FeedbackPopup {
 
                     SwitchRow {
                         Layout.topMargin: 6
-                        text: qsTr("Vibration feedback")
+                        text: qsTranslate("FeelGoodPulse", "Vibration feedback")
                         checked: popup.settings.hapticMaster
                         onToggled: function (checked) {
                             popup.settings.hapticMaster = checked;
@@ -150,7 +152,7 @@ FeedbackPopup {
                     SliderRow {
                         enabled: popup.settings.hapticMaster
                         opacity: enabled ? 1 : 0.5
-                        text: qsTr("Strength")
+                        text: qsTranslate("FeelGoodPulse", "Strength")
                         from: 50
                         to: 200
                         stepSize: 10
@@ -164,7 +166,7 @@ FeedbackPopup {
                     Label {
                         Layout.fillWidth: true
                         visible: !popup.feedback.hapticSupported
-                        text: qsTr("This device does not report vibration support. Sounds still work.")
+                        text: qsTranslate("FeelGoodPulse", "This device does not report vibration support. Sounds still work.")
                         font: Theme.tipFont
                         color: "#e67e22"
                         wrapMode: Text.WordWrap
@@ -173,13 +175,13 @@ FeedbackPopup {
                     Label {
                         Layout.fillWidth: true
                         Layout.topMargin: 6
-                        text: qsTr("Accuracy target")
+                        text: qsTranslate("FeelGoodPulse", "Accuracy target")
                         font: Theme.strongFont
                         color: Theme.mainTextColor
                     }
 
                     SliderRow {
-                        text: qsTr("Target")
+                        text: qsTranslate("FeelGoodPulse", "Target")
                         from: 1
                         to: 300
                         stepSize: 1
@@ -192,7 +194,7 @@ FeedbackPopup {
 
                     Label {
                         Layout.fillWidth: true
-                        text: qsTr("How precise must your GPS position be before the “Accuracy target reached” action plays? Smaller values are stricter: 1–5 cm needs an RTK receiver, around 100 cm (1 m) is realistic for a phone's built-in GPS.")
+                        text: qsTranslate("FeelGoodPulse", "How precise must your GPS position be before the “Accuracy target reached” action plays? Smaller values are stricter: 1–5 cm needs an RTK receiver, around 100 cm (1 m) is realistic for a phone's built-in GPS.")
                         font: Theme.tipFont
                         color: Theme.secondaryTextColor
                         wrapMode: Text.WordWrap
@@ -200,7 +202,7 @@ FeedbackPopup {
 
                     SwitchRow {
                         Layout.topMargin: 6
-                        text: qsTr("Show toolbar button")
+                        text: qsTranslate("FeelGoodPulse", "Show toolbar button")
                         checked: popup.settings.toolbarButton
                         onToggled: function (checked) {
                             popup.settings.toolbarButton = checked;
@@ -209,7 +211,7 @@ FeedbackPopup {
 
                     Label {
                         Layout.fillWidth: true
-                        text: qsTr("Tip: press and hold the toolbar button to mute or unmute all feedback. The settings are also available from the plugin manager.")
+                        text: qsTranslate("FeelGoodPulse", "Tip: press and hold the toolbar button to mute or unmute all feedback. The settings are also available from the plugin manager.")
                         font: Theme.tipFont
                         color: Theme.secondaryTextColor
                         wrapMode: Text.WordWrap
@@ -218,7 +220,7 @@ FeedbackPopup {
                     QfButton {
                         Layout.fillWidth: true
                         Layout.topMargin: 6
-                        text: qsTr("Reset all actions to defaults")
+                        text: qsTranslate("FeelGoodPulse", "Reset all actions to defaults")
                         bgcolor: "transparent"
                         color: Theme.secondaryTextColor
                         onClicked: popup.feedback.openResetDialog()

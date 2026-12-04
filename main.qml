@@ -1,3 +1,5 @@
+pragma Translator: FeelGoodPulse
+
 import QtQuick
 import QtQuick.Controls
 import QtCore
@@ -191,7 +193,7 @@ Item {
         var mute = pluginSettings.soundMaster || pluginSettings.hapticMaster;
         pluginSettings.soundMaster = !mute;
         pluginSettings.hapticMaster = !mute;
-        toast(mute ? qsTr("Sound and vibration feedback muted") : qsTr("Sound and vibration feedback enabled"));
+        toast(mute ? qsTranslate("FeelGoodPulse", "Sound and vibration feedback muted") : qsTranslate("FeelGoodPulse", "Sound and vibration feedback enabled"));
     }
 
     // ── sound ─────────────────────────────────────────────────────────────────
@@ -209,7 +211,7 @@ Item {
 
         Components.AudioPlayer {
             onPlaybackFailed: function (message) {
-                plugin.toast(qsTr("This sound cannot be played: %1").arg(message));
+                plugin.toast(qsTranslate("FeelGoodPulse", "This sound cannot be played: %1").arg(message));
             }
         }
     }
@@ -762,19 +764,19 @@ Item {
 
         QfDialog {
             parent: plugin.mainWindow ? plugin.mainWindow.contentItem : null
-            title: qsTr("Reset all actions")
+            title: qsTranslate("FeelGoodPulse", "Reset all actions")
 
             Label {
                 width: parent.width
                 wrapMode: Text.WordWrap
-                text: qsTr("Restore the default sounds and vibrations for all actions? Your custom sound selections will be forgotten.")
+                text: qsTranslate("FeelGoodPulse", "Restore the default sounds and vibrations for all actions? Your custom sound selections will be forgotten.")
                 font: Theme.defaultFont
                 color: Theme.mainTextColor
             }
 
             onAccepted: {
                 plugin.resetAll();
-                plugin.toast(qsTr("Defaults restored"));
+                plugin.toast(qsTranslate("FeelGoodPulse", "Defaults restored"));
             }
         }
     }
