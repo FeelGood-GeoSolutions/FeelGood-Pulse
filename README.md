@@ -6,7 +6,7 @@ Give QField a voice and a touch: **Pulse** plays a sound and vibrates your devic
 ## Features
 
 - Assign a **sound** and a **vibration pattern** to 26 actions in 6 groups, each switchable on or off (everything is **off** until you switch it on)
-- Use bundled sounds or **your own `.wav` / `.mp3` files** via a built-in file browser
+- Choose from 11 bundled sounds or use **your own `.wav` / `.mp3` files** via a built-in file browser
 - 8 vibration patterns, adjustable strength, per-action and master volume
 - Long-press the toolbar button to **mute or unmute** all feedback
 

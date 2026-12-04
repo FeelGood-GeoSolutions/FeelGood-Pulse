@@ -4,8 +4,17 @@ import QtQuick
 QtObject {
     // Bundled sounds (files live in ../sounds/<id>.wav)
     readonly property var sounds: [
-        { id: "success",   name: qsTr("Success") },
-        { id: "attention", name: qsTr("Attention") }
+        { id: "success",      name: qsTr("Success") },
+        { id: "attention",    name: qsTr("Attention") },
+        { id: "acknowledged", name: qsTr("Acknowledged") },
+        { id: "blip",         name: qsTr("Blip") },
+        { id: "denied",       name: qsTr("Denied") },
+        { id: "ding",         name: qsTr("Ding") },
+        { id: "pop",          name: qsTr("Pop") },
+        { id: "sparkle",      name: qsTr("Sparkle") },
+        { id: "fanfare",      name: qsTr("Fanfare") },
+        { id: "game_start",   name: qsTr("Game start") },
+        { id: "winner",       name: qsTr("Winner") }
     ]
 
     // Vibration patterns, alternating vibrate / pause durations in milliseconds
