@@ -42,10 +42,6 @@ Give QField a voice and a touch: **Pulse** plays a sound and vibrates your devic
 
 Choose **My own file…** in the sound list of an action and browse to a `.wav` or `.mp3` file. WAV files play with the lowest delay and are best for frequent actions.
 
-### Languages
-
-The plugin is available in English and German (`main_de.qm`); QField picks the language of the app. To add a language, copy `main_de.ts` to `main_<code>.ts`, translate it with Qt Linguist and compile it with `lrelease main_<code>.ts -qm main_<code>.qm`. When changing texts, use `qsTranslate("FeelGoodPulse", "…")` (plain `qsTr()` is not applied inside JavaScript expressions) and refresh the `.ts` file with `lupdate`.
-
 
 ## Custom Plugin Development
 
